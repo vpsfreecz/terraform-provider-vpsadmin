@@ -3,6 +3,7 @@
 
   inputs = {
     vpsadmin.url = "github:vpsfreecz/vpsadmin";
+    vpsadmin.inputs.vpsadminos.url = "github:vpsfreecz/vpsadminos/ecec859f124a3ceb6df0eced42f7d9993f5a54d5";
     vpsadminos.follows = "vpsadmin/vpsadminos";
     nixpkgs.follows = "vpsadminos/nixpkgs";
     nixpkgsIntelDarwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";

@@ -75,6 +75,11 @@ checks the final lock against its saved baseline after hooks and checks, then
 uses an ordinary non-force push. If the target branch advances, rerun from its
 new baseline instead of rebasing the old lock update.
 
+The Terraform flake pins the NixOS test system separately while vpsAdmin’s
+standalone lock selects an older OS revision. Remove the override when a
+published vpsAdmin revision selects the same vpsAdminOS commit or a descendant of
+it and the full consumer checks pass.
+
 For a local update, set `CONFCTL_FLAKE` to the immutable package reference in
 `.github/workflows/update-vpsadmin-flake.yml`, then run
 `tools/update-vpsadmin-flake-input.sh` and review its generated commit.
