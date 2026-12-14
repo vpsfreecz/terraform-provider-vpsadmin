@@ -5,12 +5,14 @@
     vpsadmin.url = "github:vpsfreecz/vpsadmin";
     vpsadminos.follows = "vpsadmin/vpsadminos";
     nixpkgs.follows = "vpsadminos/nixpkgs";
+    nixpkgsIntelDarwin.url = "github:NixOS/nixpkgs/nixpkgs-26.05-darwin";
   };
 
   outputs =
     {
       self,
       nixpkgs,
+      nixpkgsIntelDarwin,
       vpsadmin,
       vpsadminos,
       ...
@@ -28,7 +30,7 @@
       forTestSystems = nixpkgs.lib.genAttrs testSystems;
       pkgsFor =
         system:
-        import nixpkgs {
+        import (if system == "x86_64-darwin" then nixpkgsIntelDarwin else nixpkgs) {
           inherit system;
         };
 

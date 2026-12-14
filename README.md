@@ -20,6 +20,11 @@ run:
 $ nix develop .#examples
 ```
 
+The Nix packages and development shells for Intel Macs use the
+[last Nixpkgs release](https://github.com/NixOS/nixpkgs/blob/nixos-26.11/doc/release-notes/rl-2611.section.md#x86_64-darwin-26.11)
+that supports `x86_64-darwin`. Upstream support for that release ends at the end
+of 2026. Linux and Apple Silicon use the package set selected by vpsAdminOS.
+
 Building The Provider
 ---------------------
 
