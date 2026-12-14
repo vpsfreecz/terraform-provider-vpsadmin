@@ -70,10 +70,13 @@ $ make test-integration
 
 The `update-vpsadmin-flake.yml` workflow uses a separately pinned confctl CI
 package to require commit ancestry preservation across the full changed lock graph.
-Rejected candidates and unavailable evidence stop publication. The workflow
-checks the final lock against its saved baseline after hooks and checks, then
-uses an ordinary non-force push. If the target branch advances, rerun from its
-new baseline instead of rebasing the old lock update.
+The guard skips an update if its only issue is a proposed revision that is older
+by ancestry. This can happen when a newer vpsAdmin revision still carries an
+older nested OS pin. Divergence, unsupported source changes and unavailable
+ancestry evidence stop the update. Before pushing, the workflow checks the
+committed lock against the original lock with the strict guard. If the target
+branch advances, rerun from its new baseline instead of rebasing the old lock
+update.
 
 The Terraform flake pins the NixOS test system separately while vpsAdmin’s
 standalone lock selects an older OS revision. Remove the override when a
