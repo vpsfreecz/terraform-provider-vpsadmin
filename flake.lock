@@ -196,11 +196,11 @@
         "vpsadminos": "vpsadminos"
       },
       "locked": {
-        "lastModified": 1797866609,
-        "narHash": "sha256-1yDQXBuYxvSwEeVLYi0IhVDEXVXjkvg9+n99WKsi4X0=",
+        "lastModified": 1797978331,
+        "narHash": "sha256-mPCCZyk7z7jYYD08bs+mbPw/ka+qsAGAx3pVC9OtPlk=",
         "owner": "vpsfreecz",
         "repo": "vpsadmin",
-        "rev": "0287a767253266f3dcb8df5fa7a8df9ca1ea8be4",
+        "rev": "35c0f564c0e1896b776230d0d2b7f95d761e2e77",
         "type": "github"
       },
       "original": {
